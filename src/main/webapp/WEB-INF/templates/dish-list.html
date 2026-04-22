@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách món ăn</title>
+    <style>
+        .container { width: 80%; margin: auto; font-family: sans-serif; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Quản lý thực đơn</h1>
+
+    <div th:if="${errorMessage}" style="color: red; margin-bottom: 10px;" th:text="${errorMessage}"></div>
+
+    <div th:if="${dishes == null or #lists.isEmpty(dishes)}"
+         th:replace="~{fragments/dish-elements :: emptyMessage}">
+    </div>
+
+    <table th:unless="${dishes == null or #lists.isEmpty(dishes)}">
+        <thead th:replace="~{fragments/dish-elements :: dishHeader}"></thead>
+
+        <tbody>
+        <th:block th:each="dish, state : ${dishes}">
+            <tr th:replace="~{fragments/dish-elements :: dishRow(${dish}, ${state})}"></tr>
+        </th:block>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
